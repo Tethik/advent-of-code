@@ -8,15 +8,6 @@ for line in sys.stdin:
 print()
 
 
-def isTree(y, x):
-    if x < 0 or x >= len(lines[0]):
-        return False
-    if y < 0 or y >= len(lines):
-        return False
-    return lines[y][x] == "#"
-
-
-
 def getLines(y, x, size): 
     t = "".join(lines[y][x:x+size])
     r = "".join([lines[y+i][x+size-1] for i in range(size)])
@@ -48,6 +39,7 @@ def squares(y: int, x: int):
                     print(i, ls)
                     c += 1            
         except:
+            # I'm too lazy to check bounds (:
             # print("err", x, y, size)
             pass
         
@@ -61,10 +53,6 @@ for y, row in enumerate(lines):
         s += squares(y, x)
         print(y,x,s)
 
-
-print()
-print()
-getLines(0,0,5)
             
 print(s)
 
